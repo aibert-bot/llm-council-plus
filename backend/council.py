@@ -46,7 +46,7 @@ def get_provider_for_model(model_id: str) -> Any:
     return PROVIDERS["openrouter"]
 
 
-async def query_model(model: str, messages: List[Dict[str, str]], timeout: float = 120.0, temperature: float = 0.7) -> Dict[str, Any]:
+async def query_model(model: str, messages: List[Dict[str, str]], timeout: float = 300.0, temperature: float = 0.7) -> Dict[str, Any]:
     """Dispatch query to appropriate provider."""
     provider = get_provider_for_model(model)
     return await provider.query(model, messages, timeout, temperature)
